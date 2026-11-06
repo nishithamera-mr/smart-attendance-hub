@@ -28,7 +28,7 @@ function SettingsPage() {
             <div className="space-y-2"><Label>Departments / classes (comma separated)</Label><Input value={depts} onChange={(e) => setDepts(e.target.value)} /></div>
             <div className="space-y-2">
               <Label>Face match strictness: {s.threshold.toFixed(2)} <span className="text-muted-foreground font-normal">(lower = stricter)</span></Label>
-              <Slider min={0.3} max={0.7} step={0.05} value={[s.threshold]} onValueChange={([v]) => actions.updateSettings({ threshold: v })} />
+              <Slider min={0.3} max={0.7} step={0.05} value={[s.threshold]} onValueChange={([v]) => v !== undefined && actions.updateSettings({ threshold: v })} />
             </div>
             <Button onClick={() => { actions.updateSettings({ className: cls, departments: depts.split(",").map((d) => d.trim()).filter(Boolean) }); toast.success("Settings saved"); }}>Save</Button>
           </div>

@@ -46,8 +46,9 @@ function Students() {
       await new Promise((r) => setTimeout(r, 250));
     }
     setCapturing(false);
-    if (!samples.length) return toast.error("No face detected. Face the camera in good light.");
-    const avg = Array.from(samples[0], (_, i) => samples.reduce((s, x) => s + x[i], 0) / samples.length);
+    const first = samples[0];
+    if (!first) { toast.error("No face detected. Face the camera in good light."); return; }
+    const avg: number[] = Array.from(first, (_, i) => samples.reduce((s, x) => s + (x[i] ?? 0), 0) / samples.length);
     const c = document.createElement("canvas"); c.width = 160; c.height = 120;
     c.getContext("2d")!.drawImage(v, 0, 0, 160, 120);
     setFace({ descriptor: avg, photo: c.toDataURL("image/jpeg", 0.7) });
@@ -56,9 +57,9 @@ function Students() {
   };
   const save = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !roll.trim()) return toast.error("Name and roll number are required.");
-    if (students.some((s) => s.roll.toLowerCase() === roll.trim().toLowerCase())) return toast.error("This roll number is already registered.");
-    actions.addStudent({ name: name.trim(), roll: roll.trim(), department: dept, year, descriptor: face?.descriptor, photo: face?.photo });
+    if (!name.trim() || !roll.trim()) { toast.error("Name and roll number are required."); return; }
+    if (students.some((s) => s.roll.toLowerCase() === roll.trim().toLowerCase())) { toast.error("This roll number is already registered."); return; }
+    actions.addStudent({ name: name.trim(), roll: roll.trim(), department: dept, year, ...(face ?? {}) });
     toast.success(`${name} registered${face ? " with face" : " (no face — manual attendance only)"}`);
     setName(""); setRoll(""); setFace(null); setConsent(false);
   };

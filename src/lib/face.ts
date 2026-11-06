@@ -34,7 +34,7 @@ export async function detectFace(video: HTMLVideoElement): Promise<Detection | n
 
 export function distance(a: ArrayLike<number>, b: ArrayLike<number>) {
   let s = 0;
-  for (let i = 0; i < a.length; i++) s += (a[i] - b[i]) ** 2;
+  for (let i = 0; i < a.length; i++) s += ((a[i] ?? 0) - (b[i] ?? 0)) ** 2;
   return Math.sqrt(s);
 }
 

@@ -38,7 +38,7 @@ function seed(): State {
   const depts = ["CSE (AI/ML)", "CSE", "ECE"];
   const students: Student[] = names.map((name, i) => ({
     id: uid(), name, roll: `AIML24${String(i + 1).padStart(3, "0")}`,
-    department: depts[i % 3], year: "1st Year", sample: true,
+    department: depts[i % 3]!, year: "1st Year", sample: true,
   }));
   const records: AttendanceRecord[] = [];
   for (let d = 14; d >= 1; d--) {
