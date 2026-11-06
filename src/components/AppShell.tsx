@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { LayoutDashboard, UserPlus, ScanFace, ClipboardList, BarChart3, Settings, LogOut } from "lucide-react";
 import { actions, useStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,10 @@ const nav = [
 export function AppShell({ title, children }: { title: string; children: ReactNode }) {
   const user = useStore((s) => s.user);
   const navigate = useNavigate();
-  useEffect(() => { if (!user) navigate({ to: "/" }); }, [user, navigate]);
-  if (!user) return null;
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  useEffect(() => { if (hydrated && !user) navigate({ to: "/" }); }, [hydrated, user, navigate]);
+  if (!hydrated || !user) return null;
   return (
     <div className="min-h-screen md:flex">
       <aside className="hidden md:flex w-60 shrink-0 flex-col bg-sidebar text-sidebar-foreground p-4 sticky top-0 h-screen">
