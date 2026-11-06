@@ -22,8 +22,8 @@ function Students() {
   const settings = useStore((s) => s.settings);
   const [name, setName] = useState("");
   const [roll, setRoll] = useState("");
-  const [dept, setDept] = useState(settings.departments[0]);
-  const [year, setYear] = useState(settings.years[0]);
+  const [dept, setDept] = useState(settings.departments[0] ?? "");
+  const [year, setYear] = useState(settings.years[0] ?? "");
   const [consent, setConsent] = useState(false);
   const [cam, setCam] = useState<"off" | "loading" | "on">("off");
   const [face, setFace] = useState<{ descriptor: number[]; photo: string } | null>(null);
